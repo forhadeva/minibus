@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Coach & Minibus Hire UK | Luxury Travel Solutions</title>
+    <meta name="description"
+        content="Premium coach and minibus hire services in the UK. Book luxury coaches, minibuses, MPVs, and chauffeur-driven cars for all your travel needs. Professional and reliable service.">
+    <meta name="keywords"
+        content="coach hire, minibus hire, MPV hire, chauffeur service, UK travel, luxury bus hire, group travel, executive travel UK">
+    <meta name="author" content="TravelHire">
+
+    <!-- Google Tracking Placeholders -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TRACKING_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-TRACKING_ID');
+    </script>
+    <!-- Google Search Console Placeholder -->
+    <meta name="google-site-verification" content="VERIFICATION_CODE" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* Modern Design System */
+        :root {
+            --primary-blue: #2563eb;
+            --dark-blue: #1e40af;
+            --accent-blue: #dbeafe;
+            --surface: #ffffff;
+            --background: #f3f4f6;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('E:\1 web\mini bus - Copy (2)\static\images\banner.png') center/cover no-repeat;
+            height: 700px;
+            display: flex;
+            align-items: flex-start;
+            padding-top: 180px;
+        }
+
+        .quote-form-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(37, 99, 235, 0.15);
+            padding: 40px;
+            width: 100%;
+            max-width: 460px;
+            z-index: 20;
+            margin-top: 60px;
+        }
+
+        .toggle-btn {
+            background: #f3f4f6;
+            border-radius: 10px;
+            padding: 5px;
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .toggle-btn button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .toggle-btn button.active {
+            background: #1e40af;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            background-color: #f9fafb;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #2563eb;
+            background-color: white;
+        }
+
+        .step-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            background: #eff6ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            flex-shrink: 0;
+        }
+
+        .fleet-card-new {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .fleet-card-new:hover {
+            transform: translateY(-10px);
+        }
+
+        .testimonial-pill {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .btn-primary-new {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-align: center;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary-new:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            visibility: hidden;
+        }
+
+        .mobile-menu-overlay.active {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .overlay-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+        }
+
+        .overlay-bg.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .rating-stars {
+            color: #2563eb;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 2px;
+        }
+
+        /* Country Code Dropdown */
+        .country-selector-container {
+            position: relative;
+            z-index: 40;
+        }
+
+        .country-selected-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 12px;
+            height: 100%;
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            font-size: 14px;
+            color: #111827;
+            cursor: pointer;
+            transition: 0.3s;
+            white-space: nowarp;
+        }
+
+        .country-selected-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .country-dropdown-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 220px;
+            max-height: 250px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-top: 8px;
+            display: none;
+            z-index: 50;
+            animation: dropdownFade 0.2s ease;
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .country-dropdown-list.active {
+            display: block;
+        }
+
+        .country-option {
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .country-option:hover {
+            background: #f3f4f6;
+            color: #2563eb;
+        }
+
+        .country-option .code {
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        /* Mobile Menu Button Styling (Stylish Hamburger) */
+        .menu-toggle-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(37, 99, 235, 0.05);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle-btn:hover {
+            background: rgba(37, 99, 235, 0.1);
+            transform: scale(1.05);
+        }
+
+        .hamburger-icon {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger-icon span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background-color: #1e40af;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .menu-toggle-btn:hover .hamburger-icon span:nth-child(2) {
+            transform: translateX(4px);
+            width: 14px;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+
+        .contact-card {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .contact-card {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .contact-info {
+            padding: 50px;
+            background: white;
+        }
+
+        .contact-info .label-pill {
+            background: #2563eb;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 10px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .contact-info h2 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: #111827;
+        }
+
+        .contact-info .description {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 40px;
+            max-width: 320px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: #2563eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .info-text .title {
+            display: block;
+            font-size: 11px;
+            color: #9ca3af;
+            text-transform: capitalize;
+        }
+
+        .info-text .content {
+            font-weight: 700;
+            color: #111827;
+            font-size: 15px;
+        }
+
+        .contact-form-card {
+            padding: 40px;
+            background: #f8f9fb;
+            border-radius: 25px;
+            margin: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        /* Mobile Adjustments for Contact Section */
+        @media (max-width: 767px) {
+            .contact-container {
+                padding: 40px 0;
+            }
+
+            .contact-info {
+                padding: 30px 20px;
+            }
+
+            .contact-info h2 {
+                font-size: 32px;
+                margin-bottom: 15px;
+            }
+
+            .contact-info .label-pill {
+                margin-bottom: 10px;
+            }
+
+            .contact-info .description {
+                margin-bottom: 25px;
+                font-size: 13px;
+            }
+
+            .info-item {
+                margin-bottom: 15px;
+            }
+
+            .info-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .contact-form-card {
+                padding: 25px;
+                margin: 15px;
+            }
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #9ca3af;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 18px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            background: #edf1f5;
+            font-size: 14px;
+            color: #111827;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #b0b8c1;
+        }
+
+        .form-group textarea {
+            height: 110px;
+            resize: none;
+        }
+
+        .form-group input:focus {
+            background: white;
+            border-color: #e5e7eb;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #0061c1;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .btn-submit:hover {
+            background: #0056ac;
+            transform: translateY(-2px);
+        }
+
+        .btn-arrow-circle {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0061c1;
+        }
+
+        /* Modals */
+        .map-modal,
+        .review-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .map-modal-content,
+        .review-modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-modal,
+        .close-review-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #9ca3af;
+        }
+
+        .map-iframe {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            border: none;
+        }
+
+        /* Star Rating */
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 30px;
+            color: #d1d5db;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .star-rating input:checked~label,
+        .star-rating label:hover,
+        .star-rating label:hover~label {
+            color: #fbbf24;
+        }
+
+        .review-form input,
+        .review-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .btn-submit-review {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        /* Success Popup */
+        .success-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            z-index: 3000;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            display: none;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .success-icon {
+            width: 60px;
+            height: 60px;
+            background: #def7ec;
+            color: #057a55;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .btn-success-ok {
+            background: #2563eb;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-header {
+            padding: 20px;
+            display: flex;
+            justify-content: flex-end;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .close-menu-btn {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4b5563;
+        }
+
+        .mobile-nav-list {
+            padding: 20px;
+        }
+
+        .mobile-nav-item {
+            margin-bottom: 15px;
+        }
+
+        .mobile-nav-link {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            display: block;
+            padding: 10px 0;
+        }
+
+        .get-quote-mobile {
+            background: #2563eb;
+            color: white !important;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+
+        /* WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Why Choose Us Section */
+        .choose-us-section {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+
+        .feature-grid-v2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card-v3 {
+            background: #f8f9fb;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.4s;
+            border: 1px solid transparent;
+        }
+
+        .feature-card-v3:hover {
+            background: white;
+            border-color: #2563eb;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            transform: translateY(-10px);
+        }
+
+        .feature-icon-v2 {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: #2563eb;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.1);
+            transition: 0.3s;
+        }
+
+        .feature-card-v3:hover .feature-icon-v2 {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .feature-card-v3 h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #111827;
+        }
+
+        .feature-card-v3 p {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* New Footer Design */
+        .footer-cta-container {
+            position: relative;
+            margin-bottom: -100px;
+            z-index: 30;
+        }
+
+        .footer-cta-box {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('E:\1 web\mini bus - Copy (2)\static\images\banner.png') center/cover;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-cta-box h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-cta-box p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-main {
+            background: #0f172a;
+            /* Deep dark blue/black */
+            color: white;
+            padding: 180px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #2563eb;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .footer-social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social-btn {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            color: white;
+        }
+
+        .footer-social-btn:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: white;
+        }
+    </style>
+</head>
+
+
+<body class="bg-gray-100">
+    <header class="bg-white shadow-md sticky top-0 z-50 transition-colors duration-300">
+        <div class="w-full px-4 md:px-12 grid grid-cols-2 md:grid-cols-4 items-center p-4">
+            <!-- logo -->
+            <div class="flex justify-start">
+                <a href="index.html#home">
+                    <img src="E:\1 web\mini bus - Copy (2)\static\images\logo.jpeg" alt="Corporate Travel Midlands Logo" class="h-16 w-auto object-contain">
+                </a>
+            </div>
+
+            <nav class="hidden md:flex justify-center md:col-span-2 space-x-6 text-gray-600 font-bold">
+                <a href="index.html#home"
+                    class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Home
+                    <span
+                        class="absolute -bottom-1 left-0 w-full h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="about.html" class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    About Us
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="services.html" class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Services
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="index.html#booking"
+                    class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Booking
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="locations.html"
+                    class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Areas
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="index.html#blog"
+                    class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Blog
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="index.html#contact"
+                    class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Contact
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <!-- Toggle & Quote Button -->
+            <div class="flex justify-end items-center space-x-4">
+                <a href="index.html#booking" class="hidden md:block">
+                    <button
+                        class="bg-blue-600 text-white px-3 py-1.5 md:px-6 md:py-2 rounded-full text-xs md:text-sm font-bold whitespace-nowrap hover:bg-blue-700 transition-all hover:shadow-lg transform hover:-translate-y-0.5">Get
+                        a Quote</button>
+                </a>
+
+                <!-- Stylish Menu Button -->
+                <div id="mobileMenuBtn" class="menu-toggle-btn md:hidden">
+                    <div class="hamburger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Details Specific Styles -->
+    <style>
+        .details-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('E:\1 web\mini bus - Copy (2)\static\images\banner.png') center/cover no-repeat;
+            padding: 160px 0 80px;
+            text-align: center;
+            color: white;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 20px 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f3f4f6;
+            transition: 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+            border-color: #dbeafe;
+        }
+
+        .feature-icon-box {
+            background: #eff6ff;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+        }
+    </style>
+
+    <!-- Details Hero -->
+    <div class="details-hero">
+        <div class="container mx-auto px-4">
+            <div
+                class="inline-block bg-blue-600/20 border border-blue-500/30 text-blue-200 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-6">
+                Our Fleet Details</div>
+            <h1 id="vehicleTitle" class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">Vehicle Loading...
+            </h1>
+            <p id="vehicleSubtitle" class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto">Please wait while we
+                fetch the details.</p>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="container mx-auto px-4 py-16 md:py-24 relative z-10 -mt-10">
+        <div
+            class="bg-white rounded-[32px] shadow-2xl shadow-blue-900/5 overflow-hidden max-w-6xl mx-auto flex flex-col lg:flex-row border border-gray-50">
+
+            <!-- Image Side -->
+            <div class="w-full lg:w-1/2 relative bg-gray-100 min-h-[400px]">
+                <img id="vehicleImage" src="" alt="Vehicle" class="w-full h-full object-cover absolute inset-0">
+                <div
+                    class="absolute top-6 left-6 bg-white/90 backdrop-blur-sm text-blue-700 text-xs font-bold px-4 py-2 rounded-full shadow-lg border border-white/50 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> AVAILABLE NOW
+                </div>
+            </div>
+
+            <!-- Details Side -->
+            <div class="w-full lg:w-1/2 p-8 md:p-14 flex flex-col">
+                <div class="flex-grow">
+                    <h2 class="text-3xl font-extrabold text-gray-900 mb-6">Overview</h2>
+                    <p id="vehicleDescription" class="text-gray-600 text-lg leading-relaxed mb-10">
+                        ...
+                    </p>
+
+                    <h3 class="text-lg font-bold text-gray-900 mb-5">Key Specifications</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
+                        <div class="feature-item">
+                            <div class="feature-icon-box">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Passenger
+                                    Capacity</div>
+                                <div id="vehicleCapacity" class="font-bold text-gray-900 mt-0.5 text-lg">16 Seats</div>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon-box">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Luggage Space
+                                </div>
+                                <div id="vehicleLuggage" class="font-bold text-gray-900 mt-0.5 text-lg">10-15 Bags</div>
+                            </div>
+                        </div>
+
+                        <div class="feature-item sm:col-span-2">
+                            <div class="feature-icon-box">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Amenities &
+                                    Features</div>
+                                <div id="vehicleFeatures" class="font-bold text-gray-900 mt-0.5">Air Conditioning, WiFi,
+                                    Reclining Seats</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-8 border-t border-gray-100 mt-auto">
+                    <a href="index.html#booking"
+                        class="btn-primary-new w-full !py-4 !text-base shadow-xl flex items-center justify-center gap-2">
+                        Book This Vehicle Now
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                    <p class="text-center text-xs text-gray-400 mt-4 font-medium">No hidden fees, instant confirmation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Vehicle Database
+        const vehicleDB = {
+            'minibus': {
+                name: 'Executive Minibus',
+                subtitle: 'Perfect for airport transfers, day trips, and small group travels.',
+                description: 'Our luxurious 16-seater Executive Minibus is designed for optimum comfort and safety. Whether it is a corporate event, a night out, or a reliable airport transfer, this vehicle provides ample legroom, modern climate control, and a smooth quiet ride for your entire party.',
+                capacity: 'Up to 16 Passengers',
+                luggage: 'Max 15 Suitcases',
+                features: 'Air Conditioning, Free WiFi, Leather Seats, Privacy Glass',
+                image: 'E:\\1 web\\mini bus - Copy (2)\\static\\images\\minibus.jpeg'
+            },
+            'mpv': {
+                name: 'Luxury MPV VIP',
+                subtitle: 'Spacious and high-end transport for executive or family trips.',
+                description: 'Travel in the ultimate luxury with our VIP MPV fleet. Perfectly suited for executive travel, intimate families, or high-end airport transfers. It offers premium captain seating, personalized climate control, top-tier audio, and enough space to work or relax on the go.',
+                capacity: 'Up to 7 Passengers',
+                luggage: 'Max 6 Large Bags',
+                features: 'Premium Leather, USB Ports, A/C, Surround Sound',
+                image: 'E:\\1 web\\mini bus - Copy (2)\\static\\images\\mvp.jpeg'
+            },
+            'coach': {
+                name: 'Premium Tour Coach',
+                subtitle: 'Ultimate executive driven coaching for large corporate or tour needs.',
+                description: 'When traveling with a large group, our Premium Tour Coach delivers unmatched satisfaction. Equipped with plush reclining seats, onboard entertainment systems, panoramic viewing windows, and massive undercarriage luggage space, making even the longest journeys a pleasure.',
+                capacity: 'Up to 53 Passengers',
+                luggage: '50+ Large Suitcases',
+                features: 'A/C, Washroom, Onboard TV, Reclining Seats, PA System',
+                image: 'E:\\1 web\\mini bus - Copy (2)\\static\\images\\coach.jpeg'
+            }
+        };
+
+        // Load Data based on URL param
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            let type = urlParams.get('type');
+
+            if (!type || !vehicleDB[type]) {
+                type = 'minibus';
+            }
+
+            const data = vehicleDB[type];
+
+            document.title = data.name + ' - Corporate Travel Midlands';
+            document.getElementById('vehicleTitle').innerText = data.name;
+            document.getElementById('vehicleSubtitle').innerText = data.subtitle;
+            document.getElementById('vehicleDescription').innerText = data.description;
+            document.getElementById('vehicleCapacity').innerText = data.capacity;
+            document.getElementById('vehicleLuggage').innerText = data.luggage;
+            document.getElementById('vehicleFeatures').innerText = data.features;
+            document.getElementById('vehicleImage').src = data.image;
+            document.getElementById('vehicleImage').alt = data.name;
+        });
+    </script>
+    <!-- Footer Redesign -->
+    <footer class="mt-20">
+        <!-- CTA Overlapping Box -->
+        <div class="footer-cta-container px-4">
+            <div class="container mx-auto">
+                <div class="footer-cta-box">
+                    <h2>Need a Minibus or Coach for Your Journey?</h2>
+                    <p>Excellent service and very reliable journey for comfort and safety. Our professional drivers
+                        are ready to take you to your destination.</p>
+                    <a href="index.html#booking"
+                        class="btn-primary-new inline-block !rounded-md !px-12 !py-4 shadow-xl">Book
+                        Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-main">
+            <div class="container mx-auto px-4 md:px-12">
+                <div class="footer-grid">
+                    <!-- Contact Column -->
+                    <div class="footer-col">
+                        <h4>Contact Us</h4>
+                        <div class="footer-contact-item">
+                            <span>📞</span>
+                            <span>+123456789</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <span>✉️</span>
+                            <span>mudassar@gmail.com</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <span>📍</span>
+                            <span>890, Green Lane, Pakistan</span>
+                        </div>
+                    </div>
+
+                    <!-- Services Column -->
+                    <div class="footer-col">
+                        <h4>Our Services</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html#home">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="services.html">Features</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Link Column -->
+                    <div class="footer-col">
+                        <h4>Quick Link</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Knowledge Base</a></li>
+                            <li><a href="#">Hire An Expert</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Brand Column -->
+                    <div class="footer-col">
+                        <div class="mb-6">
+                            <img src="E:\1 web\mini bus - Copy (2)\static\images\logo.jpeg" alt="TravelHire Logo" class="h-12 w-auto object-contain">
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6">Leading provider of premium minibus and coach hire
+                            services across the UK.</p>
+                        <div class="footer-social-links">
+                            <a href="#" class="footer-social-btn">f</a>
+                            <a href="#" class="footer-social-btn">t</a>
+                            <a href="#" class="footer-social-btn">i</a>
+                            <a href="#" class="footer-social-btn">in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="text-sm text-gray-500">Copyright © 2026 All rights reserved | Block is made with by
+                        TravelHire</p>
+                    <div class="footer-bottom-links">
+                        <a href="policies.html">Privacy Policy</a>
+                        <a href="terms.html">Use of terms</a>
+                        <a href="admin.html" class="opacity-0 hover:opacity-100 transition-opacity">Admin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Map Modal -->
+    <div id="mapModal" class="map-modal">
+        <div class="map-modal-content">
+            <span class="close-modal" onclick="closeMapModal()">&times;</span>
+            <iframe class="map-iframe"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2483.540422156855!2d-0.12775829999999998!3d51.5073509!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a00baf21de75%3A0x52963a5addd52a99!2sLondon!5e0!3m2!1sen!2suk!4v1709730000000!5m2!1sen!2suk"
+                allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay">
+        <div class="mobile-menu-header">
+            <button id="closeMenuBtn" class="close-menu-btn">X</button>
+        </div>
+        <div class="relative">
+
+            <ul class="mobile-nav-list">
+                <li class="mobile-nav-item"><a href="index.html#home" class="mobile-nav-link active">Home</a></li>
+                <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">About Us</a></li>
+                <li class="mobile-nav-item"><a href="index.html#booking" class="mobile-nav-link">COACH HIRE</a></li>
+                <li class="mobile-nav-item"><a href="locations.html" class="mobile-nav-link">Areas</a></li>
+                <li class="mobile-nav-item"><a href="index.html#booking" class="mobile-nav-link">MINIBUS HIRE</a></li>
+                <li class="mobile-nav-item"><a href="services.html" class="mobile-nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="services.html" class="mobile-nav-link">Fleet</a></li>
+                <li class="mobile-nav-item"><a href="index.html#blog" class="mobile-nav-link">Blog</a></li>
+                <li class="mobile-nav-item"><a href="index.html#contact" class="mobile-nav-link">Contact</a></li>
+                <li class="mobile-nav-item"><a href="index.html#booking" class="mobile-nav-link get-quote-mobile">GET A
+                        QUOTE</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function setTripType(type) {
+            const buttons = document.querySelectorAll('#tripTypeToggle button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (type === 'one-way') {
+                buttons[0].classList.add('active');
+            } else {
+                buttons[1].classList.add('active');
+            }
+        }
+
+        function updatePassengers(change) {
+            const input = document.getElementById('passengerCount');
+            let value = parseInt(input.value) + change;
+            if (value < 1) value = 1;
+            if (value > 50) value = 50;
+            input.value = value;
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+        mobileMenuBtn?.addEventListener('click', () => {
+            mobileMenuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        });
+
+        closeMenuBtn?.addEventListener('click', () => {
+            mobileMenuOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        document.getElementById('bookingForm')?.addEventListener('submit', function (e) {
+            e.preventDefault();
+            window.location.href = 'confirmation.html';
+        });
+
+        document.getElementById('contactForm')?.addEventListener('submit', function (e) {
+            e.preventDefault();
+            window.location.href = 'confirmation.html';
+        });
+
+        function openMapModal() {
+            document.getElementById('mapModal').style.display = 'flex';
+        }
+
+        function closeMapModal() {
+            document.getElementById('mapModal').style.display = 'none';
+        }
+
+        // Review Modal Functionality
+        const openReviewBtn = document.getElementById('openReviewBtn');
+        const closeReviewBtn = document.getElementById('closeReviewBtn');
+        const reviewModal = document.getElementById('reviewModal');
+        const reviewForm = document.getElementById('reviewForm');
+
+        openReviewBtn?.addEventListener('click', () => {
+            reviewModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeReviewBtn?.addEventListener('click', () => {
+            reviewModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Country Selector Logic
+        const countrySelectBtn = document.getElementById('countrySelectBtn');
+        const countryDropdown = document.getElementById('countryDropdown');
+        const selectedFlag = document.getElementById('selectedFlag');
+        const selectedCode = document.getElementById('selectedCode');
+
+        countrySelectBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            countryDropdown.classList.toggle('active');
+        });
+
+        function selectCountry(flag, code) {
+            selectedFlag.textContent = flag;
+            selectedCode.textContent = code;
+            countryDropdown.classList.remove('active');
+        }
+
+        // Close dropdown when clicking outside
+        window.addEventListener('click', (e) => {
+            if (!countrySelectBtn?.contains(e.target)) {
+                countryDropdown?.classList.remove('active');
+            }
+        });
+
+        reviewForm?.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('reviewerName').value;
+            const content = document.getElementById('reviewContent').value;
+            const rating = document.querySelector('input[name="rating"]:checked').value;
+
+            // Add slide to swiper dynamically
+            const stars = "★".repeat(rating);
+            const newSlide = `
+                <div class="swiper-slide h-auto">
+                    <div class="testimonial-card h-full">
+                        <p class="testimonial-text">"${content}"</p>
+                        <div class="author-info">
+                            <h5>${name}</h5>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            testimonialSwiper.appendSlide(newSlide);
+            testimonialSwiper.slideTo(testimonialSwiper.slides.length - 1);
+
+            // Hide review modal
+            reviewModal.style.display = 'none';
+
+            // Show success popup
+            const successPopup = document.getElementById('successPopup');
+            const successMsg = document.getElementById('successMsg');
+            successMsg.innerText = `Thank you, ${name}! Your review has been added to our wall.`;
+            successPopup.style.display = 'block';
+
+            reviewForm.reset();
+        });
+
+        document.getElementById('successOkBtn')?.addEventListener('click', () => {
+            document.getElementById('successPopup').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+    </script>
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"
+            class="whatsapp-icon">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+    </a>
+</body>
+
+</html>

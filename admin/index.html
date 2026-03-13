@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | TravelHire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        /* Sidebar Glass & Gradients */
+        .glass-sidebar {
+            background-color: #0f172a;
+            /* Deep Slate 900 */
+        }
+
+        .sidebar-link {
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .sidebar-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-right: 4px solid #3b82f6;
+        }
+
+        /* Content Switcher Animation */
+        .content-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Card Hover Effects */
+        .stat-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Modern Table Scrollbar */
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Mobile Overlay */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            z-index: 30;
+        }
+
+        .nav-open .mobile-overlay {
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen text-slate-800 overflow-hidden">
+
+    <!-- Mobile Overlay -->
+    <div id="overlay" class="mobile-overlay lg:hidden" onclick="toggleMobileMenu()"></div>
+
+    <!-- Mobile Menu Button -->
+    <button onclick="toggleMobileMenu()"
+        class="lg:hidden fixed bottom-6 right-6 z-50 p-4 bg-blue-600 text-white rounded-full shadow-2xl hover:bg-blue-700 hover:scale-105 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    </button>
+
+    <!-- Sidebar -->
+    <div id="sidebar"
+        class="w-72 h-screen glass-sidebar text-slate-400 fixed z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col pt-2 shadow-2xl lg:shadow-none">
+
+        <div class="px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-600/20 text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 3c-.1.2-.1.4-.1.6V16c0 .6.4 1 1 1h2">
+                        </path>
+                        <circle cx="7" cy="17" r="2"></circle>
+                        <path d="M9 17h6"></path>
+                        <circle cx="17" cy="17" r="2"></circle>
+                    </svg>
+                </div>
+                <!-- Branding User asked for Admin Panel title -->
+                <span class="text-xl font-bold text-white tracking-tight">Admin Panel</span>
+            </div>
+
+            <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-400 hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <ul class="mt-8 flex-grow space-y-1.5 px-4 font-semibold text-sm">
+            <li class="sidebar-link active rounded-lg cursor-pointer flex items-center gap-3 px-4 py-3.5 hover:bg-white/5 hover:text-white"
+                onclick="switchTab('dashboard', this)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="7" height="9" x="3" y="3" rx="1" />
+                    <rect width="7" height="5" x="14" y="3" rx="1" />
+                    <rect width="7" height="9" x="14" y="12" rx="1" />
+                    <rect width="7" height="5" x="3" y="16" rx="1" />
+                </svg>
+                Dashboard
+            </li>
+            <li class="sidebar-link rounded-lg cursor-pointer flex items-center gap-3 px-4 py-3.5 hover:bg-white/5 hover:text-white"
+                onclick="switchTab('quotes', this)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                Quote Requests <span
+                    class="ml-auto bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">25</span>
+            </li>
+            <li class="sidebar-link rounded-lg cursor-pointer flex items-center gap-3 px-4 py-3.5 hover:bg-white/5 hover:text-white"
+                onclick="switchTab('vehicles', this)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 3c-.1.2-.1.4-.1.6V16c0 .6.4 1 1 1h2" />
+                    <circle cx="7" cy="17" r="2" />
+                    <path d="M9 17h6" />
+                    <circle cx="17" cy="17" r="2" />
+                </svg>
+                Vehicles
+            </li>
+            <li class="sidebar-link rounded-lg cursor-pointer flex items-center gap-3 px-4 py-3.5 hover:bg-white/5 hover:text-white"
+                onclick="switchTab('messages', this)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                Messages <span
+                    class="ml-auto bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">10</span>
+            </li>
+            <li class="sidebar-link rounded-lg cursor-pointer flex items-center gap-3 px-4 py-3.5 hover:bg-white/5 hover:text-white"
+                onclick="window.location.href='login.html'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Logout
+            </li>
+        </ul>
+
+        <!-- Bottom User Profile Area in Sidebar -->
+        <div class="p-6 border-t border-white/10 mt-auto">
+            <div class="flex items-center gap-3 group cursor-pointer transition-colors hover:text-white">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=3b82f6&color=fff"
+                    class="w-10 h-10 rounded-full border border-white/20" alt="Admin">
+                <div>
+                    <p class="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">System Admin</p>
+                    <p class="text-[10px] font-medium tracking-wider text-slate-500 uppercase">Superuser</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="lg:ml-72 flex-grow h-screen overflow-y-auto w-full bg-slate-50">
+
+        <!-- Header / Topbar inside Main Content -->
+        <header
+            class="h-20 bg-white/80 backdrop-blur-md border-b border-slate-200 flex items-center justify-between px-6 lg:px-8 sticky top-0 z-30">
+            <h1 id="pageTitle" class="text-2xl font-extrabold text-slate-800 tracking-tight">Dashboard Overview</h1>
+
+            <div class="flex items-center gap-4">
+                <div class="relative hidden sm:block">
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                        xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="text" placeholder="Search..."
+                        class="bg-slate-100 border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 w-48 focus:w-64 transition-all outline-none font-medium">
+                </div>
+            </div>
+        </header>
+
+        <!-- Pages Wrapper -->
+        <div class="p-6 lg:p-8">
+
+            <!-- ================= DASHBOARD SECTION ================= -->
+            <div id="dashboard" class="content-section active">
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+
+                    <div
+                        class="stat-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100/50 flex flex-col relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-20 h-20 bg-blue-50 rounded-full blur-2xl z-0"></div>
+                        <div class="relative z-10">
+                            <h2 class="text-slate-400 text-[11px] font-extrabold uppercase tracking-widest mb-1">Total
+                                Quotes</h2>
+                            <p class="text-4xl font-extrabold text-slate-800">25</p>
+                            <p class="text-xs text-green-500 font-bold mt-2 flex items-center gap-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                                    <polyline points="17 6 23 6 23 12" />
+                                </svg>
+                                14% vs last week
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="stat-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100/50 flex flex-col relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-20 h-20 bg-purple-50 rounded-full blur-2xl z-0"></div>
+                        <div class="relative z-10">
+                            <h2 class="text-slate-400 text-[11px] font-extrabold uppercase tracking-widest mb-1">Unread
+                                Messages</h2>
+                            <p class="text-4xl font-extrabold text-slate-800">10</p>
+                            <p class="text-xs text-amber-500 font-bold mt-2 flex items-center gap-1">Needs attention</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="stat-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100/50 flex flex-col relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-20 h-20 bg-emerald-50 rounded-full blur-2xl z-0"></div>
+                        <div class="relative z-10">
+                            <h2 class="text-slate-400 text-[11px] font-extrabold uppercase tracking-widest mb-1">Active
+                                Vehicles</h2>
+                            <p class="text-4xl font-extrabold text-slate-800">3</p>
+                            <p class="text-xs text-slate-400 font-bold mt-2 flex items-center gap-1">All in operation
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Recent Activity Box -->
+                <div class="bg-white rounded-[2rem] shadow-sm shadow-slate-200/50 border border-slate-100 p-6 lg:p-8">
+                    <h3 class="text-lg font-extrabold text-slate-800 mb-6">Recent Platform Activity</h3>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-start group">
+                            <div
+                                class="w-10 h-10 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center shrink-0 group-hover:bg-green-100 group-hover:scale-110 transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">New quote request received.</p>
+                                <p class="text-xs text-slate-500 font-medium">John Smith - London to Manchester <span
+                                        class="text-slate-300 mx-1">•</span> 5 mins ago</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start group">
+                            <div
+                                class="w-10 h-10 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center shrink-0 group-hover:bg-blue-100 group-hover:scale-110 transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">New message from Michael.</p>
+                                <p class="text-xs text-slate-500 font-medium">"Is the 16-seater available for the 14th?"
+                                    <span class="text-slate-300 mx-1">•</span> 1 hour ago
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= QUOTES SECTION ================= -->
+            <div id="quotes" class="content-section">
+
+                <div
+                    class="bg-white rounded-3xl shadow-sm shadow-slate-200/50 border border-slate-100 overflow-hidden flex flex-col">
+                    <div class="p-6 border-b border-slate-50 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-slate-800 text-lg">Quote Inquiries</h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Review your latest 25 requests</p>
+                        </div>
+                        <button
+                            class="px-5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition-colors">Export
+                            CSV</button>
+                    </div>
+
+                    <div class="table-container w-full">
+                        <table class="w-full text-left whitespace-nowrap">
+                            <thead class="bg-slate-50/80 sticky top-0 border-b border-slate-100">
+                                <tr>
+                                    <th
+                                        class="px-6 py-4 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest">
+                                        Client Name</th>
+                                    <th
+                                        class="px-6 py-4 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest">
+                                        Phone</th>
+                                    <th
+                                        class="px-6 py-4 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest">
+                                        Route (Pickup → Dropoff)</th>
+                                    <th
+                                        class="px-6 py-4 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest">
+                                        Date</th>
+                                    <th
+                                        class="px-6 py-4 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest text-right">
+                                        Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-50">
+                                <tr class="hover:bg-slate-50/50 transition-colors group">
+                                    <td class="px-6 py-5">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-xs shrink-0">
+                                                JS</div>
+                                            <p class="text-sm font-extrabold text-slate-800">John Smith</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5 text-sm font-medium text-slate-600">+44 123456</td>
+                                    <td class="px-6 py-5">
+                                        <p class="text-sm font-bold text-slate-800">London → Manchester</p>
+                                    </td>
+                                    <td class="px-6 py-5 text-sm font-bold text-slate-600">2026-03-10</td>
+                                    <td class="px-6 py-5 text-right">
+                                        <button
+                                            class="px-4 py-2 text-[10px] font-extrabold uppercase bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-colors">Reply</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50 transition-colors group">
+                                    <td class="px-6 py-5">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">
+                                                M</div>
+                                            <p class="text-sm font-extrabold text-slate-800">Michael .D</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5 text-sm font-medium text-slate-600">+44 987654</td>
+                                    <td class="px-6 py-5">
+                                        <p class="text-sm font-bold text-slate-800">Birmingham → Leicester</p>
+                                    </td>
+                                    <td class="px-6 py-5 text-sm font-bold text-slate-600">2026-03-11</td>
+                                    <td class="px-6 py-5 text-right">
+                                        <button
+                                            class="px-4 py-2 text-[10px] font-extrabold uppercase bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-colors">Reply</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= VEHICLES SECTION ================= -->
+            <div id="vehicles" class="content-section">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h3 class="font-extrabold text-slate-800 text-lg">My Fleet</h3>
+                        <p class="text-xs text-slate-400 font-medium mt-1">Manage 3 registered vehicles</p>
+                    </div>
+                    <button onclick="openEditModal('New Vehicle')"
+                        class="px-5 py-2.5 bg-blue-600 rounded-xl text-xs font-extrabold text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">
+                        + Add Vehicle
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Vehicle Card 1 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 group flex flex-col">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden shrink-0">
+                            <img src="E:\1 web\mini bus - Copy (2)\static\images\minibus.jpeg" alt="Minibus"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=400'">
+                            <span
+                                class="absolute top-4 left-4 bg-green-500 text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full shadow-lg">AVAILABLE</span>
+                        </div>
+                        <div class="p-6 border-b border-slate-50 flex-grow">
+                            <h4 class="text-lg font-extrabold text-slate-800">Minibus</h4>
+                            <p class="text-xs text-slate-500 font-medium mt-1">Comfortable 16-seater minibuses for
+                                airport transfers.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50/50 flex gap-2 mt-auto">
+                            <button onclick="openEditModal('Minibus')"
+                                class="flex-1 py-2 bg-slate-100 text-slate-600 font-bold text-xs rounded-xl hover:bg-slate-200 transition-colors">Edit</button>
+                            <button onclick="alert('Vehicle DELETED!')"
+                                class="bg-red-50 text-red-500 p-2 rounded-xl hover:bg-red-500 hover:text-white transition-all"><svg
+                                    xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M3 6h18" />
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg></button>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Card 2 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 group flex flex-col">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden shrink-0">
+                            <img src="E:\1 web\mini bus - Copy (2)\static\images\mvp.jpeg" alt="MPV"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=400'">
+                            <span
+                                class="absolute top-4 left-4 bg-green-500 text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full shadow-lg">AVAILABLE</span>
+                        </div>
+                        <div class="p-6 border-b border-slate-50 flex-grow">
+                            <h4 class="text-lg font-extrabold text-slate-800">MPV</h4>
+                            <p class="text-xs text-slate-500 font-medium mt-1">Spacious & luxurious vehicles for family
+                                trips.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50/50 flex gap-2 mt-auto">
+                            <button onclick="openEditModal('MPV')"
+                                class="flex-1 py-2 bg-slate-100 text-slate-600 font-bold text-xs rounded-xl hover:bg-slate-200 transition-colors">Edit</button>
+                            <button onclick="alert('Vehicle DELETED!')"
+                                class="bg-red-50 text-red-500 p-2 rounded-xl hover:bg-red-500 hover:text-white transition-all"><svg
+                                    xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M3 6h18" />
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg></button>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Card 3 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 group flex flex-col">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden shrink-0">
+                            <img src="E:\1 web\mini bus - Copy (2)\static\images\coach.jpeg" alt="Coach"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=400'">
+                            <span
+                                class="absolute top-4 left-4 bg-green-500 text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full shadow-lg">AVAILABLE</span>
+                        </div>
+                        <div class="p-6 border-b border-slate-50 flex-grow">
+                            <h4 class="text-lg font-extrabold text-slate-800">Coach</h4>
+                            <p class="text-xs text-slate-500 font-medium mt-1">Premium executive driven coaching
+                                corporate needs.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50/50 flex gap-2 mt-auto">
+                            <button onclick="openEditModal('Coach')"
+                                class="flex-1 py-2 bg-slate-100 text-slate-600 font-bold text-xs rounded-xl hover:bg-slate-200 transition-colors">Edit</button>
+                            <button onclick="alert('Vehicle DELETED!')"
+                                class="bg-red-50 text-red-500 p-2 rounded-xl hover:bg-red-500 hover:text-white transition-all"><svg
+                                    xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M3 6h18" />
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= MESSAGES SECTION ================= -->
+            <div id="messages" class="content-section">
+
+                <div
+                    class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden divide-y divide-slate-50">
+                    <div class="p-6 border-b border-slate-50">
+                        <h3 class="font-extrabold text-slate-800 text-lg">Inbox</h3>
+                        <p class="text-xs text-slate-400 font-medium mt-1">Unread: 10 messages</p>
+                    </div>
+
+                    <!-- Message item -->
+                    <div class="p-6 flex items-start gap-4 hover:bg-slate-50 transition-colors cursor-pointer group">
+                        <div
+                            class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-500 shrink-0 border border-slate-200">
+                            SJ</div>
+                        <div class="flex-grow min-w-0 pr-10">
+                            <h4 class="text-sm font-extrabold text-slate-800">Sarah Jenkins</h4>
+                            <p class="text-xs font-bold text-slate-700 mt-1 truncate">Question about wheelchair access
+                            </p>
+                            <p class="text-sm text-slate-500 mt-1 truncate">Do your 16-seater minibuses have a ramp for
+                                wheelchairs?</p>
+                        </div>
+                        <p class="text-[10px] font-bold text-slate-400 whitespace-nowrap hidden sm:block">2 hours ago
+                        </p>
+                    </div>
+
+                    <!-- Message item -->
+                    <div class="p-6 flex items-start gap-4 hover:bg-slate-50 transition-colors cursor-pointer group">
+                        <div
+                            class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-500 shrink-0 border border-slate-200">
+                            AJ</div>
+                        <div class="flex-grow min-w-0 pr-10">
+                            <h4 class="text-sm font-extrabold text-slate-800">Alan Johnson</h4>
+                            <p class="text-xs font-bold text-slate-700 mt-1 truncate">Lost property inquiry</p>
+                            <p class="text-sm text-slate-500 mt-1 truncate">I left a blue umbrella on the trip from
+                                London yesterday, has it been found?</p>
+                        </div>
+                        <p class="text-[10px] font-bold text-slate-400 whitespace-nowrap hidden sm:block">Yesterday</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Edit Modal Overlay -->
+    <div id="editModal"
+        class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-white rounded-[2rem] shadow-2xl w-full max-w-sm mx-4 overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-100">
+            <div class="p-6 border-b border-slate-50 flex items-center justify-between">
+                <div>
+                    <h3 class="font-extrabold text-slate-800 text-lg">Edit Vehicle</h3>
+                    <p class="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-widest">Update Information
+                    </p>
+                </div>
+                <button onclick="closeEditModal()"
+                    class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-50 text-slate-400 hover:bg-red-50 hover:text-red-500 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-5">
+                <div>
+                    <label
+                        class="block text-slate-400 text-[10px] font-extrabold uppercase tracking-widest mb-2">Vehicle
+                        Name</label>
+                    <input type="text" id="editVehicleName"
+                        class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
+                        value="Minibus">
+                </div>
+                <div>
+                    <label
+                        class="block text-slate-400 text-[10px] font-extrabold uppercase tracking-widest mb-2">Vehicle
+                        Image</label>
+                    <div
+                        class="relative w-full py-3 bg-slate-50 border-2 border-slate-200 border-dashed rounded-xl flex items-center justify-center cursor-pointer hover:bg-blue-50 hover:border-blue-300 transition-all group overflow-hidden">
+                        <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                            accept="image/*">
+                        <div
+                            class="flex items-center gap-2 text-slate-500 font-bold text-xs group-hover:text-blue-600 transition-colors pointer-events-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <span>Upload New Photo</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label
+                        class="block text-slate-400 text-[10px] font-extrabold uppercase tracking-widest mb-2">Capacity</label>
+                    <input type="text" id="editVehicleCapacity"
+                        class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
+                        placeholder="e.g. 16 Seats">
+                </div>
+                <div>
+                    <label
+                        class="block text-slate-400 text-[10px] font-extrabold uppercase tracking-widest mb-2">Description</label>
+                    <textarea id="editVehicleDescription"
+                        class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
+                        placeholder="Vehicle description..."></textarea>
+                </div>
+                <div>
+                    <label
+                        class="block text-slate-400 text-[10px] font-extrabold uppercase tracking-widest mb-2">Operational
+                        Status</label>
+                    <select id="editVehicleStatus"
+                        class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500 focus:bg-white transition-all appearance-none cursor-pointer">
+                        <option value="AVAILABLE">AVAILABLE (Active)</option>
+                        <option value="MAINTENANCE">IN MAINTENANCE</option>
+                        <option value="BOOKED">BOOKED</option>
+                    </select>
+                </div>
+            </div>
+            <div class="p-6 bg-slate-50/50 flex gap-3 border-t border-slate-50">
+                <button onclick="closeEditModal()"
+                    class="flex-1 py-3 bg-white border border-slate-200 text-slate-600 font-bold text-xs rounded-xl hover:bg-slate-50 transition-colors shadow-sm">Cancel</button>
+                <button onclick="saveEditModal(event)"
+                    class="flex-1 py-3 bg-blue-600 text-white font-bold text-xs rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-600/20 hover:-translate-y-0.5 transition-all">Save
+                    Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Reply Modal -->
+    <div id="quoteModal"
+        class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-white rounded-[2rem] shadow-2xl w-full max-w-sm mx-4 overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-100">
+            <div class="p-6 border-b border-slate-50 flex items-center justify-between">
+                <div>
+                    <h3 class="font-extrabold text-slate-800 text-lg">Reply to Quote</h3>
+                    <p id="quoteClientName" class="text-[10px] font-bold text-blue-500 mt-1 uppercase tracking-widest">Client Name</p>
+                </div>
+                <button onclick="closeQuoteModal()"
+                    class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-50 text-slate-400 hover:bg-red-50 hover:text-red-500 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-5">
+                <div>
+                    <label class="block text-slate-400 text-[10px] font-extrabold uppercase tracking-widest mb-2">Message Content</label>
+                    <textarea id="quoteReplyMessage" rows="4"
+                        class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
+                        placeholder="Type your reply here..."></textarea>
+                </div>
+            </div>
+            <div class="p-6 bg-slate-50/50 flex gap-3 border-t border-slate-50">
+                <button onclick="closeQuoteModal()"
+                    class="flex-1 py-3 bg-white border border-slate-200 text-slate-600 font-bold text-xs rounded-xl hover:bg-slate-50 transition-colors shadow-sm">Cancel</button>
+                <button onclick="sendQuoteReply(event)"
+                    class="flex-1 py-3 bg-blue-600 text-white font-bold text-xs rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-600/20 hover:-translate-y-0.5 transition-all">Send
+                    Reply</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic for Tabs and Mobile Menu -->
+    <script>
+        function switchTab(tabId, element) {
+            // Update Menu Active States
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            element.classList.add('active');
+
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(tabId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Change Header Title dynamically
+            const titles = {
+                'dashboard': 'Dashboard Overview',
+                'quotes': 'Quote Requests',
+                'vehicles': 'Vehicle Management',
+                'messages': 'Contact Messages'
+            };
+            document.getElementById('pageTitle').innerText = titles[tabId];
+
+            // Auto-close menu on mobile after clicking
+            if (window.innerWidth < 1024) {
+                toggleMobileMenu();
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.body.classList.toggle('nav-open');
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        }
+
+        // --- Modals Logic ---
+        function openEditModal(vehicleName) {
+            const modal = document.getElementById('editModal');
+            document.getElementById('editVehicleName').value = vehicleName;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // Trigger animation
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('editModal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300); // match transition duration
+        }
+
+        function saveEditModal(event) {
+            const btn = event.currentTarget;
+            const originalText = btn.innerText;
+            btn.innerText = "Saving...";
+
+            setTimeout(() => {
+                alert('Vehicle updated successfully!');
+                btn.innerText = originalText;
+                closeEditModal();
+            }, 600);
+        }
+
+        function openQuoteModal(name) {
+            alert('Opening reply modal for ' + name);
+        }
+
+        function closeQuoteModal() {
+            const modal = document.getElementById('quoteModal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        function sendQuoteReply(event) {
+             const btn = event.currentTarget;
+             const msg = document.getElementById('quoteReplyMessage').value;
+             if(!msg) return alert('Message is required');
+             btn.innerText = "Sending...";
+             setTimeout(() => {
+                 alert('Reply sent successfully!');
+                 btn.innerText = "Send Reply";
+                 closeQuoteModal();
+             }, 800);
+        }
+    </script>
+
+</body>
+
+</html>

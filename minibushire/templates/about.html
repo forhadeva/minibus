@@ -1,0 +1,657 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Corporate Travel Midlands</title>
+    <meta name="description"
+        content="Learn more about Corporate Travel Midlands, your premier choice for coach and minibus hire in the UK.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128c7e;
+        }
+
+        .btn-primary-new {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-align: center;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary-new:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        /* New Footer Design */
+        .footer-cta-container {
+            position: relative;
+            margin-bottom: -100px;
+            z-index: 30;
+        }
+
+        .footer-cta-box {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("{% static 'images/banner.png' %}") center/cover;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-cta-box h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-cta-box p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-main {
+            background: #0f172a;
+            color: white;
+            padding: 180px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #2563eb;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .footer-social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social-btn {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            color: white;
+        }
+
+        .footer-social-btn:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .footer-bottom-links a:hover {
+            color: white;
+        }
+
+        .nav-link:hover {
+            font-weight: 700 !important;
+            color: #2563eb !important;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            visibility: hidden;
+        }
+
+        .mobile-menu-overlay.active {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .mobile-menu-header {
+            padding: 20px;
+            display: flex;
+            justify-content: flex-end;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .close-menu-btn {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4b5563;
+        }
+
+        .mobile-nav-list {
+            padding: 20px;
+        }
+
+        .mobile-nav-item {
+            margin-bottom: 15px;
+        }
+
+        .mobile-nav-link {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            display: block;
+            padding: 10px 0;
+        }
+
+        .get-quote-mobile {
+            background: #2563eb;
+            color: white !important;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+
+        .menu-toggle-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(37, 99, 235, 0.05);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle-btn:hover {
+            background: rgba(37, 99, 235, 0.1);
+            transform: scale(1.05);
+        }
+
+        .hamburger-icon {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger-icon span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background-color: #1e40af;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .menu-toggle-btn:hover .hamburger-icon span:nth-child(2) {
+            transform: translateX(4px);
+            width: 14px;
+        }
+
+        .choose-us-section {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+
+        .feature-grid-v2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card-v3 {
+            background: #f8f9fb;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.4s;
+            border: 1px solid transparent;
+        }
+
+        .feature-card-v3:hover {
+            background: white;
+            border-color: #2563eb;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            transform: translateY(-10px);
+        }
+
+        .feature-icon-v2 {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: #2563eb;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.1);
+            transition: 0.3s;
+        }
+
+        .feature-card-v3:hover .feature-icon-v2 {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .feature-card-v3 h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #111827;
+        }
+
+        .feature-card-v3 p {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    <!-- Navbar -->
+    <header class="bg-white shadow-md sticky top-0 z-50 transition-colors duration-300">
+        <div class="w-full px-4 md:px-12 grid grid-cols-2 md:grid-cols-4 items-center p-4">
+            <!-- logo -->
+            <div class="flex justify-start">
+                <a href="{% url 'home' %}#home">
+                    <img src="{% static 'images/logo.jpeg' %}" alt="Corporate Travel Midlands Logo" class="h-16 w-auto object-contain">
+                </a>
+            </div>
+
+            <nav class="hidden md:flex justify-center md:col-span-2 space-x-6 text-gray-600 font-bold">
+                <a href="{% url 'home' %}#home"
+                    class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Home
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="{% url 'about' %}" class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    About Us
+                    <span
+                        class="absolute -bottom-1 left-0 w-full h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="{% url 'services' %}" class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Services
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="{% url 'home' %}#booking"
+                    class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Booking
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="{% url 'locations' %}"
+                    class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Areas
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#" class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Blog
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="{% url 'home' %}#contact"
+                    class="nav-link hover:text-blue-600 transition-all duration-300 relative group">
+                    Contact
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <!-- Toggle & Quote Button -->
+            <div class="flex justify-end items-center space-x-4">
+                <a href="{% url 'home' %}#booking" class="hidden md:block">
+                    <button
+                        class="bg-blue-600 text-white px-3 py-1.5 md:px-6 md:py-2 rounded-full text-xs md:text-sm font-bold whitespace-nowrap hover:bg-blue-700 transition-all hover:shadow-lg transform hover:-translate-y-0.5">Get
+                        a Quote</button>
+                </a>
+
+                <!-- Stylish Menu Button -->
+                <div id="mobileMenuBtn" class="menu-toggle-btn md:hidden">
+                    <div class="hamburger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-blue-600 py-20 text-center text-white">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">About Us</h1>
+            <p class="text-xl max-w-2xl mx-auto opacity-90">Discover our journey and commitment to professional travel
+                solutions.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-grow py-16 px-4">
+        <div class="container mx-auto max-w-4xl">
+            <div class="bg-white p-10 rounded-3xl shadow-lg mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Our Story</h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Corporate Travel Midlands was founded with a simple goal: to provide high-quality, reliable, and
+                    professional minibus and coach hire services across the UK. With years of experience in the
+                    transport industry, we have built a reputation for excellence, safety, and customer satisfaction.
+                </p>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    We understand that every journey is unique, whether it's a corporate event, a school trip, or a
+                    special family occasion. That's why we offer a diverse fleet of modern vehicles and highly trained
+                    drivers to ensure your travel experience is smooth and enjoyable.
+                </p>
+
+                <h2 class="text-3xl font-bold text-gray-900 mt-12 mb-6">Our Mission</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Our mission is to be the premier provider of transport solutions in the Midlands and beyond, by
+                    consistently delivering exceptional service, maintaining the highest safety standards, and offering
+                    competitive value to our clients.
+                </p>
+            </div>
+
+            <!-- Why Choose Us Section (Reused from Home) -->
+            <div class="text-center mb-12">
+                <div
+                    class="label-pill mx-auto mb-4 bg-blue-100 text-blue-600 px-4 py-1 rounded-full text-xs font-bold w-fit">
+                    OUR ADVANTAGES</div>
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-6">Why Choose Us?</h2>
+            </div>
+
+            <div class="feature-grid-v2">
+                <div class="feature-card-v3">
+                    <div class="feature-icon-v2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9" />
+                            <polyline points="13 11 9 17 15 17 11 23" />
+                        </svg>
+                    </div>
+                    <h3>Professional Drivers</h3>
+                    <p>Our drivers are highly trained, professional, and dedicated to your safety and comfort.</p>
+                </div>
+
+                <div class="feature-card-v3">
+                    <div class="feature-icon-v2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 3c-.1.2-.1.4-.1.6V16c0 .6.4 1 1 1h2" />
+                            <circle cx="7" cy="17" r="2" />
+                            <path d="M9 17h6" />
+                            <circle cx="17" cy="17" r="2" />
+                        </svg>
+                    </div>
+                    <h3>Luxury Fleet</h3>
+                    <p>Travel in style with our wide range of executive minibuses and luxury coaches.</p>
+                </div>
+
+                <div class="feature-card-v3">
+                    <div class="feature-icon-v2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                    </div>
+                    <h3>24/7 Availability</h3>
+                    <p>Our team is available round the clock to assist you with your bookings and travel needs.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20">
+        <!-- CTA Overlapping Box -->
+        <div class="footer-cta-container px-4">
+            <div class="container mx-auto">
+                <div class="footer-cta-box">
+                    <h2>Need a Minibus or Coach for Your Journey?</h2>
+                    <p>Excellent service and very reliable journey for comfort and safety. Our professional drivers are
+                        ready to take you to your destination.</p>
+                    <a href="{% url 'home' %}#booking"
+                        class="btn-primary-new inline-block !rounded-md !px-12 !py-4 shadow-xl">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-main">
+            <div class="container mx-auto px-4 md:px-12">
+                <div class="footer-grid">
+                    <!-- Contact Column -->
+                    <div class="footer-col">
+                        <h4>Contact Us</h4>
+                        <div class="footer-contact-item">
+                            <span>📞</span>
+                            <span>+123456789</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <span>✉️</span>
+                            <span>mudassar@gmail.com</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <span>📍</span>
+                            <span>890, Green Lane, Pakistan</span>
+                        </div>
+                    </div>
+
+                    <!-- Services Column -->
+                    <div class="footer-col">
+                        <h4>Our Services</h4>
+                        <ul class="footer-links">
+                            <li><a href="{% url 'home' %}#home">Home</a></li>
+                            <li><a href="{% url 'about' %}">About Us</a></li>
+                            <li><a href="{% url 'services' %}">Services</a></li>
+                            <li><a href="{% url 'services' %}">Features</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Link Column -->
+                    <div class="footer-col">
+                        <h4>Quick Link</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Knowledge Base</a></li>
+                            <li><a href="#">Hire An Expert</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="{% url 'home' %}#contact">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Brand Column -->
+                    <div class="footer-col">
+                        <div class="mb-6">
+                            <img src="{% static 'images/logo.jpeg' %}" alt="TravelHire Logo" class="h-12 w-auto object-contain">
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6">Leading provider of premium minibus and coach hire
+                            services across the UK.</p>
+                        <div class="footer-social-links">
+                            <a href="#" class="footer-social-btn">f</a>
+                            <a href="#" class="footer-social-btn">t</a>
+                            <a href="#" class="footer-social-btn">i</a>
+                            <a href="#" class="footer-social-btn">in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="text-sm text-gray-500">Copyright © 2026 All rights reserved | Block is made with by
+                        TravelHire</p>
+                    <div class="footer-bottom-links">
+                        <a href="{% url 'policies' %}">Privacy Policy</a>
+                        <a href="{% url 'terms' %}">Use of terms</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"
+            class="whatsapp-icon">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+    </a>
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay">
+        <div class="mobile-menu-header">
+            <button id="closeMenuBtn" class="close-menu-btn">X</button>
+        </div>
+        <div class="relative">
+            <ul class="mobile-nav-list">
+                <li class="mobile-nav-item"><a href="{% url 'home' %}#home" class="mobile-nav-link">Home</a></li>
+                <li class="mobile-nav-item"><a href="{% url 'about' %}" class="mobile-nav-link active">About Us</a></li>
+                <li class="mobile-nav-item"><a href="{% url 'home' %}#booking" class="mobile-nav-link">COACH HIRE</a></li>
+                <li class="mobile-nav-item"><a href="{% url 'locations' %}" class="mobile-nav-link">Areas</a></li>
+                <li class="mobile-nav-item"><a href="{% url 'home' %}#booking" class="mobile-nav-link">MINIBUS HIRE</a></li>
+                <li class="mobile-nav-item"><a href="{% url 'services' %}" class="mobile-nav-link">Services</a></li>
+                <li class="mobile-nav-item"><a href="{% url 'home' %}#fleet" class="mobile-nav-link">Fleet</a></li>
+                <li class="mobile-nav-item"><a href="#" class="mobile-nav-link">Blog</a></li>
+                <li class="mobile-nav-item"><a href="{% url 'home' %}#contact" class="mobile-nav-link">Contact</a></li>
+                <li class="mobile-nav-item"><a href="{% url 'home' %}#booking" class="mobile-nav-link get-quote-mobile">GET A
+                        QUOTE</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+        mobileMenuBtn?.addEventListener('click', () => {
+            mobileMenuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenuBtn?.addEventListener('click', () => {
+            mobileMenuOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+    </script>
+</body>
+
+</html>
